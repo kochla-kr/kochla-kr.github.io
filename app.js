@@ -2,19 +2,6 @@
 const N='https://namuege.tistory.com/', E=N+'entry/', $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const put=(k,f)=>all(`[data-${k}]`).forEach(el=>el.innerHTML=f(el.getAttribute('data-'+k)));
 
-/* 첫 화면의 다섯 칸: [사진, 이름, 글 제목, 글 번호, 닫혔을 때 가로 이동, 세로 위치] */
-const bays=[
- ['wolryu','영동 월류봉','영동 월류봉 원림을 바라보는 방법',283,'16vw','20%'],
- ['sainam','단양 사인암','판상절리와 수직절리가 만든 인격',268,'-5vw','50%'],
- ['chogan','예천 초간정','학문과 수양의 장소',316,'2vw','22%'],
- ['goseok','철원 고석정','신인합일의 조화로운 원림 미학',269,'-28vw','48%'],
- ['okgan','영천 옥간정','이끼 경관의 고독',332,'-30vw','40%']];
-$('#bays').innerHTML=bays.map((b,i)=>`<button class="bay" style="--i:${Math.abs(i-2)};--fx:${b[4]};--fy:${b[5]}" aria-pressed="false" aria-label="${b[1]} 보기"><img src="img/${b[0]}.jpg" alt="${b[1]}"><span>${b[1]}</span></button>`).join('');
-const open=i=>{all('.bay').forEach((e,k)=>e.setAttribute('aria-pressed',k===i));const b=bays[i];$('#cap').href=N+b[3];$('#cap').innerHTML=`<b>${b[1]}</b><span class="ul">${b[2]}</span>`};
-let wait;
-all('.bay').forEach((e,i)=>{e.onclick=()=>open(i);e.onpointerenter=v=>{if(v.pointerType==='mouse'){clearTimeout(wait);wait=setTimeout(()=>open(i),160)}};e.onpointerleave=()=>clearTimeout(wait)});
-open(2);
-
 /* 차례: 묶음 이름, [제목, 주소, 덧말, 오른쪽 숫자] */
 const jan=[
  ['권두',[['겨울비, 교문 처마가 정자',313]]],
@@ -27,20 +14,20 @@ const jan=[
 const L='https://www.lafent.co.kr/Lafe/inews/news/news_view?news_seq=';
 const tocs={jan,'jan-short':jan.slice(0,3),
 dec:[
- ['권두',[['신명으로 바라보는 풍광인 ‘어와’의 발견',185,'','003']]],
- ['이달의 기사',[['영동 월류봉 원림을 바라보는 방법',283,'','005'],['월류봉에 대한 사유',284,'','005'],['신명에 대한 일 고찰',151,'','006']]],
- ['시경詩境',[['호안정에서',292,'','007'],['매화는 향을 팔지 않는다',293,'','008']]],
- ['정원수목도감',[['귀룽나무 겨울 풍경',294,'','008'],['야산의 풍경',295,'','009']]],
- ['연구소 노트',[['달무늬주 거르다',296,'','009'],['통과의례',297,'','010']]],
- ['조경미학탐구',[['단순한 숨의 가치',298,'','011'],['洗盡陰邪',299,'못된 기운 다 말끔히 씻겨','012']]],
- ['계절의 원림',[['강릉 선교장',300,'세한삼우 솟아오르는 인류학적 장소','013'],['장흥 동백정 원림',302,'호계천 물가의 고요와 시의 향연','016'],['봉화 청암정',301,'사시가경의 변화와 왕버들 묵상','025']]]],
+ ['권두',[['신명으로 바라보는 풍광인 ‘어와’의 발견',185,'']]],
+ ['이달의 기사',[['영동 월류봉 원림을 바라보는 방법',283,''],['월류봉에 대한 사유',284,''],['신명에 대한 일 고찰',151,'']]],
+ ['시경詩境',[['호안정에서',292,''],['매화는 향을 팔지 않는다',293,'']]],
+ ['정원수목도감',[['귀룽나무 겨울 풍경',294,''],['야산의 풍경',295,'']]],
+ ['연구소 노트',[['달무늬주 거르다',296,''],['통과의례',297,'']]],
+ ['조경미학탐구',[['단순한 숨의 가치',298,''],['洗盡陰邪',299,'못된 기운 다 말끔히 씻겨']]],
+ ['계절의 원림',[['강릉 선교장',300,'세한삼우 솟아오르는 인류학적 장소'],['장흥 동백정 원림',302,'호계천 물가의 고요와 시의 향연'],['봉화 청암정',301,'사시가경의 변화와 왕버들 묵상']]]],
 nov:[
  ['권두',[['흙의 물성, 몸의 스승',E+encodeURI('일과-몸')]]],
  ['이달의 기사',[['단양 사인암 명승',268,'판상절리와 수직절리가 만든 인격'],['철원 고석정',269,'신인합일의 조화로운 원림 미학'],['와룡매 복원 시도',E+encodeURI('와룡매-복원-시도')]]],
  ['시경詩境',[['온형근 조경헤리티지 평론 아카이브',E+encodeURI('온형근-조경헤리티지-평론-아카이브')]]],
  ['정원수목도감',[['올괴불나무 탐방기',E+encodeURI('올괴불나무-탐방기')]]],
  ['연구소 노트',[['새로운 장을 열며',E+encodeURI('새로운-장을-열며')],['황차 제다 01-05',E+encodeURI('황차-제다01')]]],
- ['라펜트 연재 「조경헤리티지」',[['074 한산도 수루 원림',L+62049,'그저 걷고 바라보고 노닐고 머무는 진영원림','07.21'],['073 제천 탁사정 원림',L+61939,'씻을 수 있는 것과 씻어낼 수 없는 것들의 서사','07.01'],['072 안동 임청각 군자정',L+61605,'낙동강 맑은 흐름에 띄운 선유 정원','04.30'],['071 밀양 서고정사 원림',L+61195,'발길과 시선의 정원 시퀀스로 설정한 원림의 풍취','02.13'],['070 영동 강선대 원림',L+61035,'고요와 음이온으로 이끄는 정원의 생기','01.15']]]]};
+ ['라펜트 연재 「조경헤리티지」',[['074 한산도 수루 원림',L+62049,'그저 걷고 바라보고 노닐고 머무는 진영원림','2026.07.21'],['073 제천 탁사정 원림',L+61939,'씻을 수 있는 것과 씻어낼 수 없는 것들의 서사','2026.07.01'],['072 안동 임청각 군자정',L+61605,'낙동강 맑은 흐름에 띄운 선유 정원','2026.04.30'],['071 밀양 서고정사 원림',L+61195,'발길과 시선의 정원 시퀀스로 설정한 원림의 풍취','2026.02.13'],['070 영동 강선대 원림',L+61035,'고요와 음이온으로 이끄는 정원의 생기','2026.01.15']]]]};
 put('toc',k=>tocs[k].map(([h,r])=>`<section><h3>${h}</h3><ul>${r.map(([t,u,s,n])=>`<li><a href="${typeof u==='number'?N+u:u}"><span>${t}${s?`<span>${s}</span>`:''}</span>${n?`<i></i><em>${n}</em>`:''}</a></li>`).join('')}</ul></section>`).join(''));
 
 /* 답사한 원림 */
@@ -50,7 +37,10 @@ const walk=[
  ['yeongbo','보령 영보정','『한중명승도첩』에 소개된 동아시아 최고의 풍광',259,'4/3'],
  ['jeongbang','제주 정방폭포','제주 사람 이한우가 헤아려 세운 영주십경',287,'4/5'],
  ['unam','단양 운암','서애 유성룡이 반한 운암의 풍광',260,'3/2'],
- ['jerim','영천 옥간정','느티나무 제림이 둘러싼 원림',332,'4/3']];
+ ['jerim','영천 옥간정','느티나무 제림이 둘러싼 원림',332,'4/3'],
+ ['wolryu','영동 월류봉','영동 월류봉 원림을 바라보는 방법',283,'4/3'],
+ ['sainam','단양 사인암','판상절리와 수직절리가 만든 인격',268,'3/2'],
+ ['goseok','철원 고석정','신인합일의 조화로운 원림 미학',269,'3/2']];
 const wk=$('#walk');
 wk.innerHTML=walk.map(w=>`<li><a href="${N+w[3]}"><div class="ph" style="--r:${w[4]}"><img src="img/${w[0]}.jpg" alt="${w[1]}" loading="lazy"></div><h3>${w[1]}</h3><p>${w[2]}</p></a></li>`).join('');
 const go=d=>wk.scrollBy({left:d*(wk.children[0].offsetWidth+12),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
@@ -60,12 +50,13 @@ wk.onkeydown=e=>{if(e.target===wk&&/Arrow(Left|Right)/.test(e.key)){e.preventDef
 /* 책장: [제목, 연도, 출판] */
 const pub=[['보이는 혹은 보이지 않는','2002','도서출판 다층, 2002년 10월'],['화전(火田)','2004','도서출판 우리글, 2004년 1월'],['슬픔이라는 이름의 성역','2004','시와사상, 2004년 3월'],['풍경의 분별','2006','도서출판 우리글, 2006년 3월'],['고라니 고속도로','2007','문학의전당, 2007년 1월'],['천년의 숲에 서 있었네','2013','문학의전당, 2013년 11월']];
 const books={pub,web:['조원동 원림 미학','산중 안부','온전한 숨, 나무','시의 풍경을 거닐다','부끄러움의 연대','당신의 격조'].map(t=>[t]),prose:['나무 단상','조경 교육','길 위의 풍경','신인묘합(神人妙合)','시와 그림 읽기','일상의 사유','서재 休林山房','月白藝術','丹心茶社'].map(t=>[t])};
-const skins=[['var(--y)','#13181a'],['var(--pine)','#fff'],['var(--stone)','#13181a'],['light-dark(#13181a,#333d40)','#ffe14d'],['#f0f2f0','#13181a']],order={pub:[1,0,2,3,4,0],web:[0,2,3,1,4,0],prose:[3,0,4,1,2,0,3,2,1]};
+const bookUrl={"보이는 혹은 보이지 않는": "https://ohnsan.tistory.com/category/%EC%8B%9C%EC%A7%91/%EB%B3%B4%EC%9D%B4%EB%8A%94%ED%98%B9%EC%9D%80%EB%B3%B4%EC%9D%B4%EC%A7%80%EC%95%8A%EB%8A%94", "화전(火田)": "https://ohnsan.tistory.com/category/%EC%8B%9C%EC%A7%91/%EC%97%B0%EC%9E%91%EC%8B%9C%20%ED%99%94%EC%A0%84", "슬픔이라는 이름의 성역": "https://ohnsan.tistory.com/category/%EC%8B%9C%EC%A7%91/%EC%8A%AC%ED%94%94%EC%9D%B4%EB%9D%BC%EB%8A%94%EC%9D%B4%EB%A6%84%EC%9D%98%EC%84%B1%EC%97%AD", "풍경의 분별": "https://ohnsan.tistory.com/category/%EC%8B%9C%EC%A7%91/%ED%92%8D%EA%B2%BD%EC%9D%98%EB%B6%84%EB%B3%84", "고라니 고속도로": "https://ohnsan.tistory.com/category/%EC%8B%9C%EC%A7%91/%EA%B3%A0%EB%9D%BC%EB%8B%88%EA%B3%A0%EC%86%8D%EB%8F%84%EB%A1%9C", "천년의 숲에 서 있었네": "https://ohnsan.tistory.com/category/%EC%8B%9C%EC%A7%91/%EC%B2%9C%EB%85%84%EC%9D%98%EC%88%B2%EC%97%90%EC%84%9C%EC%9E%88%EC%97%88%EB%84%A4", "조원동 원림 미학": "https://ohnsan.tistory.com/category/%EC%9B%B9%20%EC%8B%9C%EC%A7%91%20%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/%EC%A1%B0%EC%9B%90%EB%8F%99%20%EC%9B%90%EB%A6%BC%20%EB%AF%B8%ED%95%99", "산중 안부": "https://ohnsan.tistory.com/category/%EC%9B%B9%20%EC%8B%9C%EC%A7%91%20%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/%EC%82%B0%EC%A4%91%20%EC%95%88%EB%B6%80", "온전한 숨, 나무": "https://ohnsan.tistory.com/category/%EC%9B%B9%20%EC%8B%9C%EC%A7%91%20%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/%EC%98%A8%EC%A0%84%ED%95%9C%20%EC%88%A8%2C%20%EB%82%98%EB%AC%B4", "시의 풍경을 거닐다": "https://ohnsan.tistory.com/category/%EC%9B%B9%20%EC%8B%9C%EC%A7%91%20%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/%EC%8B%9C%EC%9D%98%20%ED%92%8D%EA%B2%BD%EC%9D%84%20%EA%B1%B0%EB%8B%90%EB%8B%A4", "부끄러움의 연대": "https://ohnsan.tistory.com/category/%EC%9B%B9%20%EC%8B%9C%EC%A7%91%20%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/%EB%B6%80%EB%81%84%EB%9F%AC%EC%9B%80%EC%9D%98%20%EC%97%B0%EB%8C%80", "당신의 격조": "https://ohnsan.tistory.com/category/%EC%9B%B9%20%EC%8B%9C%EC%A7%91%20%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/%EB%8B%B9%EC%8B%A0%EC%9D%98%20%EA%B2%A9%EC%A1%B0", "나무 단상": "https://ohnsan.tistory.com/category/%EC%9B%B9%20%EC%82%B0%EB%AC%B8%EC%A7%91%20%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/%EB%82%98%EB%AC%B4%20%EB%8B%A8%EC%83%81", "조경 교육": "https://ohnsan.tistory.com/category/%EC%9B%B9%20%EC%82%B0%EB%AC%B8%EC%A7%91%20%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/%EC%A1%B0%EA%B2%BD%20%EA%B5%90%EC%9C%A1", "길 위의 풍경": "https://ohnsan.tistory.com/category/%EC%9B%B9%20%EC%82%B0%EB%AC%B8%EC%A7%91%20%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/%EA%B8%B8%20%EC%9C%84%EC%9D%98%20%ED%92%8D%EA%B2%BD", "신인묘합(神人妙合)": "https://ohnsan.tistory.com/category/%EC%9B%B9%20%EC%82%B0%EB%AC%B8%EC%A7%91%20%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/%EC%8B%A0%EC%9D%B8%EB%AC%98%ED%95%A9", "시와 그림 읽기": "https://ohnsan.tistory.com/category/%EC%9B%B9%20%EC%82%B0%EB%AC%B8%EC%A7%91%20%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/%EC%8B%9C%EC%99%80%20%EA%B7%B8%EB%A6%BC%20%EC%9D%BD%EA%B8%B0", "일상의 사유": "https://ohnsan.tistory.com/category/%EC%9B%B9%20%EC%82%B0%EB%AC%B8%EC%A7%91%20%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/%EC%9D%BC%EC%83%81%EC%9D%98%20%EC%82%AC%EC%9C%A0", "서재 休林山房": "https://ohnsan.tistory.com/category/%EC%9B%B9%20%EC%82%B0%EB%AC%B8%EC%A7%91%20%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/%EC%84%9C%EC%9E%AC%20%E4%BC%91%E6%9E%97%E5%B1%B1%E6%88%BF", "月白藝術": "https://ohnsan.tistory.com/category/%EC%9B%B9%20%EC%82%B0%EB%AC%B8%EC%A7%91%20%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/%E6%9C%88%E7%99%BD%E8%97%9D%E8%A1%93", "丹心茶社": "https://ohnsan.tistory.com/category/%EC%9B%B9%20%EC%82%B0%EB%AC%B8%EC%A7%91%20%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/%E4%B8%B9%E5%BF%83%EF%A7%BE%E7%A4%BE"};
+const skins=[['var(--ice)','#171a1a'],['var(--pine)','#fff'],['var(--stone)','#13181a'],['light-dark(#13181a,#333d40)','#fff'],['#f0f2f0','#13181a']],order={pub:[1,0,2,3,4,0],web:[0,2,3,1,4,0],prose:[3,0,4,1,2,0,3,2,1]};
 const hs=[400,372,420,384,436,396,410,366,428],ws=[64,82,58,74,68,90,62,78,70];
-put('shelf',k=>books[k].map((b,i)=>{const s=skins[order[k][i]],m=k==='prose'?1.25:1;return `<div class="spine" style="--h:${hs[(i+k.length)%9]}px;--w:${Math.round(ws[(i+k.length)%9]*m)}px;--c:${s[0]};--t:${s[1]}"><b>${b[0]}</b><small>${b[1]||''}</small></div>`}).join(''));
+put('shelf',k=>books[k].map((b,i)=>{const s=skins[order[k][i]],m=k==='prose'?1.25:1;return `<a href="${bookUrl[b[0]]}" class="spine" style="--h:${hs[(i+k.length)%9]}px;--w:${Math.round(ws[(i+k.length)%9]*m)}px;--c:${s[0]};--t:${s[1]}"><b>${b[0]}</b><small>${b[1]||''}</small></a>`}).join(''));
 put('pubs',()=>pub.map(b=>`<li>${b[0]}<span>${b[2]}</span></li>`).join(''));
 
-put('nums',()=>[['99','조경 비평 연재<br>조경신문 70, 라펜트 29'],['3','月刊 조경헤리티지<br>발간 호'],['15','웹 시집 6권<br>웹 산문집 9권'],['7','고등학교<br>교과서 집필'],['33','교직 연수<br>1986-2018']].map(n=>`<div><dt>${n[1]}</dt><dd>${n[0]}</dd></div>`).join(''));
+put('nums',()=>[['99','조경 비평 연재<br>조경신문 70, 라펜트 29'],['3','月刊 조경헤리티지<br>발간 호'],['15','웹 시집 6권<br>웹 산문집 9권'],['7','고등학교<br>교과서 집필'],['33','교직에 있은 해<br>1986-2018']].map(n=>`<div><dt>${n[1]}</dt><dd>${n[0]}</dd></div>`).join(''));
 
 put('staff',()=>[['온형근','총괄대표·편집주간','원고 집필과 최종 결정, 연구소 방향 총괄. 게시와 대외 공개를 결정합니다.','ohn'],['최개발','연구실장','연구소 운영 총괄, 원고 심사, 일정과 기술·도구 관리.','choi'],['노수석','상임기자','『月刊 조경헤리티지』 원고 수집·목차 편성, 지면·웹 디자인과 月刊 PDF판.','no'],['주세중','홍보부장','대외 협력과 매체 홍보, 세중일보 송고, 인스타그램·스레드·엑스 홍보.','ju'],['현준비','자료답사기자','현장 답사 자료 조사, 「계절의 원림」 사진·캡션, 한시·고전 원문 고증.','hyun'],['다온 茶溫','AI 비서실장','총괄대표 직속. 일정·메일을 챙기고 결과를 보고합니다.']].map(s=>`<li>${s[3]?`<img src="img/st_${s[3]}.jpg" alt="${s[0]}" width="128" height="128" loading="lazy">`:'<div class="tea" aria-hidden="true">茶</div>'}<h3>${s[0]}</h3><p class="role">${s[1]}</p><p>${s[2]}</p></li>`).join(''));
 
@@ -78,11 +69,15 @@ put('tl',()=>[['1986','교직 시작','조경 교사의 길'],['1997','시인 �
 
 /* 화면 전환: 기존 사이트의 주소 이름(#intro, #issues …)을 그대로 씁니다 */
 const inside={profile:'intro',office:'intro',issues:'heritage'}, views=all('[data-view]'), top=$('#top');
-let now='home';
+let now='home', moved=false;
+const SITE=document.title;
 const show=()=>{
  const h=decodeURIComponent(location.hash.slice(1)), id=inside[h]||(views.some(v=>v.dataset.view===h)?h:'home');
  const swap=()=>{views.forEach(v=>v.hidden=v.dataset.view!==id);all('#nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  inside[h]?document.getElementById(h).scrollIntoView():scrollTo(0,0)};
+  inside[h]?document.getElementById(h).scrollIntoView():scrollTo(0,0);
+  const v=views.find(v=>v.dataset.view===id), t=v.querySelector('h1');
+  document.title=id==='home'?SITE:`${t.getAttribute('aria-label')||t.innerText.replace(/\s+/g,' ')} · ${SITE}`;
+  if(moved){t.tabIndex=-1;t.focus({preventScroll:true})}moved=true};
  menu(false);
  if(id!==now&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(swap);else swap();
  now=id};

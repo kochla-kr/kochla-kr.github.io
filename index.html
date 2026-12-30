@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Noto+Serif+KR:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -35,14 +35,17 @@
 <!-- 홈 -->
 <article data-view="home">
   <section class="hero">
-    <div class="bays" id="bays" role="group" aria-label="원림 다섯 곳"></div>
+    <a class="view" href="https://namuege.tistory.com/316"><img src="img/chogan-hero.jpg" srcset="img/chogan-800.jpg 800w, img/chogan-hero.jpg 1520w" sizes="100vw" alt="예천 초간정. 계류 암반 위의 정자" fetchpriority="high"></a>
     <div class="ledge">
-      <h1>원림을 시의 경지로 읽고<br>기록과 콘텐츠로 잇습니다</h1>
-      <a class="cap" id="cap" href="#" aria-live="polite"></a>
+      <div>
+        <h1>원림을 시의 경지로 읽고<br>기록과 콘텐츠로 잇습니다</h1>
+        <p class="cap"><b>예천 초간정</b> 학문과 수양의 장소 · <a class="ul" href="https://namuege.tistory.com/316">원림 글 읽기</a></p>
+      </div>
+      <a class="btn" href="https://namuege.tistory.com/pages/2027-01">1월호 읽기</a>
     </div>
   </section>
 
-  <section class="sec wrap y">
+  <section class="sec wrap tint">
     <div class="issue">
       <div class="l">
         <h2 class="no"><small>月刊 조경헤리티지 2027년</small>1월호</h2>
@@ -72,7 +75,7 @@
 
   <section class="sec">
     <div class="wrap walk-h">
-      <h2>징검다리 하나를 옮길 때마다<br>풍경이 달라진다</h2>
+      <h2>걸어 본 원림</h2>
       <div class="arrows"><button id="prev" aria-label="이전 원림">←</button><button id="next" aria-label="다음 원림">→</button></div>
     </div>
     <ul class="walk" id="walk" tabindex="0" aria-label="답사한 원림"></ul>
@@ -83,29 +86,17 @@
       <div>
         <h2>시와 산문,<br>천년의 숲</h2>
         <p>대표 온형근의 시와 산문이 이어지는 공간입니다. 출판 시집 6권에 이어 웹 시집 6권과 웹 산문집 9권을 엮었습니다.</p>
-        <a class="btn" href="#forest">책장 보기</a>
+        <div class="btns"><a class="btn line" href="#forest">책장 보기</a><a class="btn line" href="#research">연구저술·교과서</a></div>
       </div>
       <div class="shelf" data-shelf="pub"></div>
     </div>
   </section>
 
-  <section class="sec wrap" style="padding-top:0">
-    <dl class="nums" data-nums></dl>
-    <div class="news">
-      <h2>최근 소식</h2>
-      <ul>
-        <li><a href="https://namuege.tistory.com/pages/2027-01"><time>2026.12</time><span><span class="ul">『月刊 조경헤리티지』 2027년 1월호, 웹버전 제3호 발간</span></span></a></li>
-        <li><a href="https://maily.so/namuwa"><time>2026.12</time><span><span class="ul">12월호 月刊 PDF판을 메일리 멤버십 회원께 전달</span></span></a></li>
-        <li><a href="#lecture"><time>2026</time><span><span class="ul">세중일보 「조경헤리티지」 연재</span></span></a></li>
-        <li><a href="https://namuege.tistory.com/pages/2026-11"><time>2026.11</time><span><span class="ul">『月刊 조경헤리티지』 창간, 웹버전 제1호</span></span></a></li>
-      </ul>
-    </div>
-  </section>
 </article>
 
 <!-- 연구소 소개 -->
 <article data-view="intro" hidden>
-  <img class="wide" src="img/songseok.jpg" alt="송석정 난간 너머로 보이는 동복호와 보산리 산줄기" style="object-position:50% 60%">
+  <figure class="plate"><img class="wide" src="img/songseok.jpg" alt="송석정 난간 너머로 보이는 동복호와 보산리 산줄기" style="object-position:50% 60%"><figcaption><b>화순 송석정</b> 동복호 물결 일렁일 때 노 저어 송석정에 이르다 · <a class="ul" href="https://namuege.tistory.com/257">글 읽기</a></figcaption></figure>
   <section class="sec wrap two">
     <div><h1>연구소 소개</h1><p class="lead">한국정원문화콘텐츠연구소(KOCHLA)는 한국 정원문화와 전통조경, 원림의 경관미학을 연구하고 콘텐츠로 나눕니다.</p></div>
     <dl class="names">
@@ -119,7 +110,7 @@
     <a href="#forest"><img src="img/sol.jpg" alt="" loading="lazy"><h2>천년의 숲 은일의 사유</h2><p>온형근의 시와 산문이 이어지는 공간입니다. 웹 시집 6권과 웹 산문집 9권을 이곳에서 읽습니다.</p></a>
   </section>
   <section class="sec wrap"><h2>시의 경지로 읽는 한국정원문화</h2><p class="lead">고전 문헌의 전거와 현장 답사, 성리학의 공간 철학을 함께 놓고 원림을 읽습니다. 읽은 것은 비평과 시, 잡지와 연구로 내놓습니다.</p></section>
-  <section class="sec wrap y" id="profile">
+  <section class="sec wrap tint" id="profile">
     <div class="head">
       <img src="img/st_ohn.jpg" alt="온형근" width="200" height="200">
       <div>
@@ -138,23 +129,14 @@
   </section>
   <section class="sec wrap" id="office">
     <h2>소통과 직무</h2>
-    <p class="lead">연구소의 구성과 업무 흐름입니다. 내부 장부와 미발표 원고는 이곳에 두지 않습니다.</p>
+    <p class="lead">연구소의 구성입니다. 내부 장부와 미발표 원고는 이곳에 두지 않습니다.</p>
     <ul class="staff" data-staff></ul>
-    <h2 style="margin-top:clamp(80px,9vw,140px)">네 개의 실</h2>
-    <ol class="flow">
-      <li><b>온사</b><span>온라인사무실<br>일정·작업일지, 자료 조사, 기록 저장</span></li>
-      <li><b>기본</b><span>기획집필본부<br>원고 기획·집필, 고전·비평 논리</span></li>
-      <li><b>자통</b><span>자료통합실<br>원전·문헌·사진 판독, 대용량 자료 요약</span></li>
-      <li><b>조검</b><span>조사검색실<br>필요할 때 검색·교정</span></li>
-      <li><b>대표 결정</b><span>게시</span></li>
-    </ol>
-    <p class="mute">실은 사람이 아니라 업무 기능의 구분입니다. 직원 넷(최개발·노수석·주세중·현준비)은 모든 실에 함께 참여합니다. 모든 기록은 마크다운으로 남깁니다. 기록되지 않은 일은 하지 않은 일로 봅니다.</p>
   </section>
 </article>
 
 <!-- 월간 -->
 <article data-view="heritage" hidden>
-  <section class="sec wrap y">
+  <section class="sec wrap tint">
     <div class="issue">
       <div class="l">
         <h1>月刊 조경헤리티지</h1>
@@ -170,11 +152,22 @@
     </div>
   </section>
   <section class="sec wrap past">
-    <div><h2>2026년 12월호</h2><p class="mute">웹버전 제2호, 대설大雪·동지冬至. 오른쪽 숫자는 月刊 PDF판 쪽입니다.</p><div class="toc" data-toc="dec"></div></div>
-    <div><h2>2026년 11월호</h2><p class="mute">웹버전 제1호 창간호, 입동立冬·소설小雪. 오른쪽 숫자는 연재일입니다.</p><div class="toc" data-toc="nov"></div></div>
+    <div><h2>2026년 12월호</h2><p class="mute">웹버전 제2호, 대설大雪·동지冬至. </p><div class="toc" data-toc="dec"></div></div>
+    <div><h2>2026년 11월호</h2><p class="mute">웹버전 제1호 창간호, 입동立冬·소설小雪. 라펜트 연재는 게재일을 함께 적었습니다.</p><div class="toc" data-toc="nov"></div></div>
   </section>
   <section class="wrap"><h2>연재 코너</h2><div class="corners" data-corners></div></section>
-  <section class="sec wrap two">
+  <section class="sec wrap">
+    <div class="news">
+      <h2>최근 소식</h2>
+      <ul>
+        <li><a href="https://namuege.tistory.com/pages/2027-01"><time>2026.12</time><span><span class="ul">『月刊 조경헤리티지』 2027년 1월호, 웹버전 제3호 발간</span></span></a></li>
+        <li><a href="https://maily.so/namuwa"><time>2026.12</time><span><span class="ul">12월호 月刊 PDF판을 메일리 멤버십 회원께 전달</span></span></a></li>
+        <li><a href="#lecture"><time>2026</time><span><span class="ul">세중일보 「조경헤리티지」 연재</span></span></a></li>
+        <li><a href="https://namuege.tistory.com/pages/2026-11"><time>2026.11</time><span><span class="ul">『月刊 조경헤리티지』 창간, 웹버전 제1호</span></span></a></li>
+      </ul>
+    </div>
+  </section>
+  <section class="sec wrap two" style="padding-top:0">
     <div><h2>함께 쓰기</h2><p class="lead">함께 쓰실 분을 기다립니다. 원고료는 없습니다. 이 잡지의 뜻에 동의하는 마음 하나면 됩니다.</p><p style="margin:14px 0 28px">보낼 곳 <a class="ul" href="mailto:landscapeheritage.kr@gmail.com">landscapeheritage.kr@gmail.com</a></p><a class="btn" href="https://namuege.tistory.com/pages/contribute">투고 안내</a></div>
     <div><h2>함께 지키기</h2><p class="lead">이 잡지는 발행인의 메일리 뉴스레터 멤버십으로 냅니다. 매호를 한 권으로 묶은 PDF판을 멤버십 회원께 드립니다.</p><p style="margin:14px 0 28px">읽는 곳 <a class="ul" href="https://namuege.tistory.com">티스토리</a>, <a class="ul" href="https://maily.so/namuwa">메일리</a>, <a class="ul" href="https://brunch.co.kr/@namuboss">브런치</a></p><div class="btns"><a class="btn" href="https://maily.so/namuwa">메일리 멤버십</a><a class="btn line" href="https://namuege.tistory.com/pages/support">후원 안내</a></div></div>
   </section>
@@ -209,7 +202,7 @@
       </div>
     </div>
   </section>
-  <section class="sec wrap y"><h2>고산 윤선도의 원림조영에 나타난 심미의식</h2><p class="lead">조경학박사(한국전통문화대학교 문화유산전문대학원, 2021) 학위논문</p><p style="margin-top:12px">지도교수 김충식</p><p lang="en" style="margin-top:12px;max-width:44em">Aesthetic Consciousness Appeared in Construction of Wonlim Created by Gosan Yun Seon-do</p></section>
+  <section class="sec wrap tint"><h2>고산 윤선도의 원림조영에 나타난 심미의식</h2><p class="lead">조경학박사(한국전통문화대학교 문화유산전문대학원, 2021) 학위논문</p><p style="margin-top:12px">지도교수 김충식</p><p lang="en" style="margin-top:12px;max-width:44em">Aesthetic Consciousness Appeared in Construction of Wonlim Created by Gosan Yun Seon-do</p></section>
   <section class="sec wrap"><h2>교과서 집필 7종</h2><ul class="texts" data-texts></ul><p class="mute" style="margin-top:48px">역할은 판권으로 확인한 표현만 적었습니다.</p></section>
 </article>
 
@@ -220,7 +213,7 @@
     <div class="gantt">
       <div style="--a:0%;--b:80%;--c:var(--pine);--t:#fff"><span>교직 33년, 1986-2018</span></div>
       <div style="--a:40%;--b:27.5%;--c:var(--stone);--t:#13181a"><span>시집 6권</span></div>
-      <div style="--a:90%;--b:10%;--c:var(--y);--t:#13181a"><em>조경 비평 연재 99편</em><span></span></div>
+      <div style="--a:90%;--b:10%;--c:var(--ice);--t:#171a1a"><em>조경 비평 연재 99편</em><span></span></div>
       <div style="--a:97.5%;--b:2.5%;--c:var(--ink);--t:#fff"><em>月刊 조경헤리티지</em><span></span></div>
     </div>
     <div class="years"><span>1986</span><span>1996</span><span>2006</span><span>2016</span><span>2026</span></div>
@@ -253,18 +246,17 @@
     </ul>
     <div class="btns"><a class="btn line" href="https://namuege.tistory.com/pages/contribute">투고 안내</a><a class="btn line" href="https://namuege.tistory.com/pages/support">후원 안내</a></div>
   </section>
-  <img class="wide" src="img/gyeryu.jpg" alt="예천 초간정 계류의 겨울 암반" loading="lazy">
+  <figure class="plate"><img class="wide" src="img/gyeryu.jpg" alt="예천 초간정 계류의 겨울 암반" loading="lazy"><figcaption><b>예천 초간정 계류</b> 학문과 수양의 장소 · <a class="ul" href="https://namuege.tistory.com/316">글 읽기</a></figcaption></figure>
 </article>
 </main>
 
-<footer class="foot y">
+<footer class="foot tint">
   <div class="cols">
     <p class="q">함께 한국정원문화의 깊은 사유 체계에 들어갑니다</p>
     <div><h3>연구소</h3><ul><li><a href="#intro">연구소 소개</a></li><li><a href="#profile">대표 프로필</a></li><li><a href="#office">소통과 직무</a></li><li><a href="#lecture">걸어온 길</a></li><li><a href="#contact">Contact</a></li></ul></div>
     <div><h3>간행물</h3><ul><li><a href="#heritage">月刊 조경헤리티지</a></li><li><a href="#issues">차례</a></li><li><a href="#forest">천년의 숲 은일의 사유</a></li><li><a href="#research">연구저술·교과서</a></li></ul></div>
     <div><h3>채널</h3><ul><li><a href="https://namuege.tistory.com">月刊 티스토리</a></li><li><a href="https://ohnsan.tistory.com">천년의 숲 티스토리</a></li><li><a href="https://maily.so/namuwa">메일리</a></li><li><a href="https://brunch.co.kr/@namuboss">브런치</a></li></ul></div>
   </div>
-  <p class="big" aria-hidden="true">한국정원문화콘텐츠연구소</p>
   <div class="fin"><span>대표 온형근</span><span lang="en">Korean Cultural Heritage Landscape Architecture Institute</span><span>© 2026 KOCHLA</span></div>
 </footer>
 <script src="app.js"></script>
